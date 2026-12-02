@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nova Nexus HUB</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+:root{
+
+    --bg:#020817;
+    --card:#091a3b;
+    --border:#183251;
+    --text:#fff;
+    --muted:#94a3b8;
+    --blue:#38bdf8;
+
+}
+
+body{
+
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    padding:30px;
+
+}
+
+.header{
+
+    text-align:center;
+    margin-bottom:30px;
+
+}
+
+.header h1{
+
+    font-size:52px;
+    color:var(--blue);
+
+}
+
+.header p{
+
+    color:var(--muted);
+
+}
+
+.stats{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(
+        auto-fit,
+        minmax(180px,1fr)
+    );
+
+    gap:15px;
+
+    margin-bottom:30px;
+
+}
+
+.card{
+
+    background:var(--card);
+
+    border:1px solid var(--border);
+
+    padding:20px;
+
+    border-radius:15px;
+
+}
+
+.card h3{
+
+    color:var(--muted);
+
+    margin-bottom:8px;
+
+    font-size:12px;
+
+}
+
+.valor{
+
+    font-size:32px;
+
+    font-weight:800;
+
+}
+
+.systems{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(
+        auto-fit,
+        minmax(260px,1fr)
+    );
+
+    gap:15px;
+
+}
+
+.system{
+
+    background:var(--card);
+
+    border:1px solid var(--border);
+
+    border-radius:16px;
+
+    padding:20px;
+
+}
+
+.system h2{
+
+    margin-bottom:10px;
+
+}
+
+.system p{
+
+    color:var(--muted);
+
+    margin-bottom:15px;
+
+}
+
+.btn{
+
+    width:100%;
+
+    padding:12px;
+
+    border:none;
+
+    cursor:pointer;
+
+    border-radius:10px;
+
+    background:#38bdf8;
+
+    color:#000;
+
+    font-weight:bold;
+
+}
+
+.btn:hover{
+
+    opacity:.9;
+
+}
+
+.feed{
+
+    margin-top:30px;
+
+}
+
+.feed h2{
+
+    margin-bottom:15px;
+
+}
+
+.evento{
+
+    background:var(--card);
+
+    border:1px solid var(--border);
+
+    border-radius:12px;
+
+    padding:12px;
+
+    margin-bottom:10px;
+
+}
+
+.footer{
+
+    margin-top:40px;
+
+    text-align:center;
+
+    color:var(--muted);
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+    <h1>NOVA NEXUS</h1>
+
+    <p>
+        Centro de Comando Integrado
+    </p>
+
+</div>
+
+<div class="stats">
+
+    <div class="card">
+        <h3>SISTEMAS</h3>
+        <div class="valor">7</div>
+    </div>
+
+    <div class="card">
+        <h3>STATUS</h3>
+        <div class="valor">✅</div>
+    </div>
+
+    <div class="card">
+        <h3>EVENTOS</h3>
+        <div
+        id="eventosTotal"
+        class="valor">
+            0
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>NEXUS</h3>
+        <div class="valor">
+            ONLINE
+        </div>
+    </div>
+
+</div>
+
+<div class="systems">
+
+    <div class="system">
+
+        <h2>📨 SMN</h2>
+
+        <p>
+        Sistema de Mensagens Nova Nexus
+        </p>
+
+        <button
+        class="btn"
+        onclick="abrir('https://dinosam03-hash.github.io/nova-nexus-smn/')">
+
+            Abrir SMN
+
+        </button>
+
+    </div>
+
+    <div class="system">
+
+        <h2>👥 SEU</h2>
+
+        <p>
+        Sistema Estrutural de Usuários
+        </p>
+
+        <button
+        class="btn"
+        onclick="abrir('https://dinosam03-hash.github.io/seu-web/')">
+
+            Abrir SEU
+
+        </button>
+
+    </div>
+
+    <div class="system">
+
+        <h2>📋 SAM</h2>
+
+        <p>
+        Sistema Administrativo Nova Nexus
+        </p>
+
+        <button
+        class="btn"
+        onclick="abrir('https://dinosam03-hash.github.io/Sam-nn/')">
+
+            Abrir SAM
+
+        </button>
+
+    </div>
+
+    <div class="system">
+
+        <h2>💰 SGF</h2>
+
+        <p>
+        Sistema de Gestão Financeira
+        </p>
+
+        <button
+        class="btn"
+        onclick="abrir('https://dinosam03-hash.github.io/sgf-mobile/')">
+
+            Abrir SGF
+
+        </button>
+
+    </div>
+
+    <div class="system">
+
+        <h2>⚖️ SDP</h2>
+
+        <p>
+        Sistema Disciplinar
+        </p>
+
+        <button
+        class="btn"
+        onclick="abrir('https://dinosam03-hash.github.io/SDP-Nova-Nexus/')">
+
+            Abrir SDP
+
+        </button>
+
+    </div>
+
+    <div class="system">
+
+        <h2>🏆 SAA</h2>
+
+        <p>
+        Sistema de Avaliação Anual
+        </p>
+
+        <button
+        class="btn"
+        onclick="abrir('https://dinosam03-hash.github.io/saa-Nova-Nexus/')">
+
+            Abrir SAA
+
+        </button>
+
+    </div>
+
+    <div class="system">
+
+        <h2>💪 STE</h2>
+
+        <p>
+        Centro de Treinamento Nova Nexus
+        </p>
+
+        <button
+        class="btn"
+        onclick="abrir('https://dinosam03-hash.github.io/ste-nova-nexus/')">
+
+            Abrir STE
+
+        </button>
+
+    </div>
+
+</div>
+
+<div class="feed">
+
+    <h2>
+        🔄 Eventos Nexus
+    </h2>
+
+    <div id="feed">
+
+        <div class="evento">
+            Aguardando eventos...
+        </div>
+
+    </div>
+
+</div>
+
+<div class="footer">
+
+    Nova Nexus HUB • Sistema Central
+
+</div>
+
+<script>
+
+const DB =
+"https://nova-nexus-smn-default-rtdb.firebaseio.com";
+
+function abrir(url){
+
+    window.open(
+        url,
+        "_blank"
+    );
+
+}
+
+async function carregarEventos(){
+
+    try{
+
+        const r =
+        await fetch(
+
+            DB +
+
+            "/nexus/eventos.json"
+
+        );
+
+        const dados =
+        await r.json();
+
+        const eventos =
+
+        dados
+        ?
+
+        Object.values(
+            dados
+        )
+
+        :
+
+        [];
+
+        document
+        .getElementById(
+            "eventosTotal"
+        )
+        .textContent =
+
+        eventos.length;
+
+        const feed =
+
+        document
+        .getElementById(
+            "feed"
+        );
+
+        feed.innerHTML = "";
+
+        eventos
+
+        .reverse()
+
+        .slice(0,15)
+
+        .forEach(ev=>{
+
+            const div =
+
+            document
+            .createElement("div");
+
+            div.className =
+            "evento";
+
+            div.innerHTML = `
+
+            <b>
+            ${ev.tipo}
+            </b>
+
+            <br>
+
+            Origem:
+            ${ev.origem}
+
+            <br>
+
+            ${JSON.stringify(
+                ev.dados || {}
+            )}
+
+            `;
+
+            feed.appendChild(
+                div
+            );
+
+        });
+
+    }catch(err){
+
+        console.error(err);
+
+    }
+
+}
+
+carregarEventos();
+
+setInterval(
+    carregarEventos,
+    5000
+);
+
+</script>
+
+</body>
+</html>
